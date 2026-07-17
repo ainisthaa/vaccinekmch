@@ -15,4 +15,8 @@ type PatientRepository interface {
 	// against query (partial match) and returns a page of results plus the
 	// total match count (for pagination).
 	Search(ctx context.Context, query string, limit, offset int) ([]domain.Patient, int64, error)
+	FindByIDCard(ctx context.Context, idCard string) (*domain.Patient, error)
+	// BindLineID sets Patient.line_id for the LINE miniapp identity binding
+	// flow, once a matching Patient is found by id_card.
+	BindLineID(ctx context.Context, patientID uint, lineID string) error
 }

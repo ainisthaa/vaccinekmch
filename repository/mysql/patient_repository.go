@@ -33,6 +33,22 @@ func (r *MySQLPatientRepository) FindByID(ctx context.Context, patientID uint) (
 	return &p, err
 }
 
+func (r *MySQLPatientRepository) FindByIDCard(ctx context.Context, idCard string) (*domain.Patient, error) {
+	var p domain.Patient
+	err := r.db.WithContext(ctx).First(&p, "id_card = ?", idCard).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	return &p, err
+}
+
+func (r *MySQLPatientRepository) BindLineID(ctx context.Context, patientID uint, lineID string) error {
+	return r.db.WithContext(ctx).
+		Model(&domain.Patient{}).
+		Where("patient_id = ?", patientID).
+		Update("line_id", lineID).Error
+}
+
 func (r *MySQLPatientRepository) Search(ctx context.Context, query string, limit, offset int) ([]domain.Patient, int64, error) {
 	like := "%" + query + "%"
 	scope := r.db.WithContext(ctx).Model(&domain.Patient{}).

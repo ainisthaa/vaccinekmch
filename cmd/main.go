@@ -21,16 +21,19 @@ import (
 )
 
 // defaultScreeningQuestions are the fixed pre-vaccination screening
-// questions (7 clinical + 1 consent), seeded idempotently on startup.
+// questions, seeded idempotently on startup. Kept in sync with the text
+// actually live in the `vaccinework` database (verified against the
+// deployed server on 2026-07-17) so redeploys don't insert stale
+// duplicates alongside these rows.
 var defaultScreeningQuestions = []string{
-	"มีประวัติแพ้ไข่ไก่อย่างรุนแรง",
-	"เคยแพ้วัคซีนไข้หวัดใหญ่ หรือแพ้สารประกอบอื่น ๆ ในวัคซีนอย่างรุนแรง",
+	"มีประวัติแพ้ไก่หรือไข่ไก่อย่างรุนแรง",
+	"เคยแพ้วัคซีนไข้หวัดใหญ่ หรือแพ้สารประกอบอื่นๆ ในวัคซีนอย่างรุนแรง",
 	"กำลังมีไข้ หรือกำลังเจ็บป่วยเฉียบพลัน",
 	"เพิ่งหายจากการเจ็บป่วยเฉียบพลันมาไม่เกิน 7 วัน",
-	"เพิ่งมานอนรักษาตัวและออกจากโรงพยาบาลไม่เกิน 14 วัน",
-	"ยังมีโรคประจำตัวที่อาการกำเริบ เช่น ใจสั่น เจ็บแน่นหน้าอก หอบ เหนื่อย หรือยังควบคุมอาการของโรคไม่ได้",
-	"ขณะตั้งครรภ์นี้มีภาวะครรภ์เสี่ยงสูง เช่น มีภาวะ Toxic goiter, pre-eclampsia, eclampsia หรือเคยมีภาวะแทรกซ้อนจากการตั้งครรภ์",
-	"กดยอมรับและรับทราบข้อมูลและเงื่อนไข",
+	"เพิ่งมานอนรักษาตัวและออกจากโรงพยาบาล ไม่เกิน 14 วัน",
+	"ยังมีโรคประจำตัวที่อาการกำเริบ (เช่น ใจสั่น เจ็บแน่นหน้าอก หอบเหนื่อย) หรือยังควบคุมอาการของโรคไม่ได้",
+	"กำลังตั้งครรภ์ แต่มีอายุครรภ์น้อยกว่า 4 เดือน",
+	"มีภาวะครรภ์เสี่ยงสูง หรือเคยมีภาวะแทรกซ้อนจากการตั้งครรภ์ (เช่น Toxic goiter, pre-eclampsia, eclampsia)",
 }
 
 func main() {
