@@ -1,0 +1,13 @@
+# Environment variables (passwords, secrets)
+.env
+.env.*
+!.env.example
+
+# Compiled binaries
+vaccinework-api
+
+# Logs
+logs/
+
+# Go vendor (use go mod download instead)
+vendor/
