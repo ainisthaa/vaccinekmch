@@ -3,6 +3,7 @@ package mysql
 import (
 	"context"
 	"errors"
+	"time"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -55,6 +56,16 @@ func (r *MySQLVaccineRepository) FindVaccineByID(ctx context.Context, vaccineID 
 		return nil, nil
 	}
 	return &v, err
+}
+
+func (r *MySQLVaccineRepository) CreateVaccine(ctx context.Context, v *domain.Vaccine) error {
+	v.CreatedAt = time.Now()
+	return r.db.WithContext(ctx).Create(v).Error
+}
+
+func (r *MySQLVaccineRepository) CreateLot(ctx context.Context, lot *domain.VaccineLot) error {
+	lot.CreatedAt = time.Now()
+	return r.db.WithContext(ctx).Create(lot).Error
 }
 
 func (r *MySQLVaccineRepository) DecrementLotQuantity(ctx context.Context, tx *gorm.DB, lotID uint) error {

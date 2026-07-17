@@ -26,11 +26,6 @@ type RegisterPortalRequest struct {
 	// ShotDate is the actual vaccination date, format "2006-01-02".
 	ShotDate string `json:"shot_date" binding:"required"`
 
-	// VaccineID/LotID are optional — if omitted, the service auto-picks
-	// the oldest lot with stock (FIFO).
-	VaccineID *uint `json:"vaccine_id"`
-	LotID     *uint `json:"lot_id"`
-
 	Answers []ScreeningAnswerInput `json:"answers" binding:"required,len=8,dive"`
 }
 

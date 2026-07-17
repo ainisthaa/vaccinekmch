@@ -97,7 +97,7 @@ func (s *RegisterService) RegisterPortal(ctx context.Context, req dto.RegisterPo
 			return fmt.Errorf("create screening answers: %w", err)
 		}
 
-		lot, err := s.vaccineRepo.FindAvailableLot(ctx, tx, req.VaccineID, req.LotID)
+		lot, err := s.vaccineRepo.FindAvailableLot(ctx, tx, nil, nil)
 		if err != nil {
 			return fmt.Errorf("find available lot: %w", err)
 		}

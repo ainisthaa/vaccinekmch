@@ -24,4 +24,8 @@ type VaccineRepository interface {
 	// render vaccine/lot info for an already-created vaccination record.
 	FindLotByID(ctx context.Context, lotID uint) (*domain.VaccineLot, error)
 	FindVaccineByID(ctx context.Context, vaccineID uint) (*domain.Vaccine, error)
+	// CreateVaccine and CreateLot are plain (admin-facing) creates — no
+	// transaction needed since each is a single-row insert.
+	CreateVaccine(ctx context.Context, v *domain.Vaccine) error
+	CreateLot(ctx context.Context, lot *domain.VaccineLot) error
 }

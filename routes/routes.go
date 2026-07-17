@@ -26,6 +26,7 @@ func RegisterRoutes(server *gin.Engine, db *gorm.DB) {
 	registerService := service.NewRegisterService(db, patientRepo, screeningRepo, vaccineRepo, vaccinationRepo)
 	registrationQueryService := service.NewRegistrationQueryService(patientRepo, screeningRepo, vaccineRepo, vaccinationRepo)
 	lineRegisterService := service.NewLineRegisterService(patientRepo)
+	vaccinationService := service.NewVaccinationService(db, patientRepo, vaccineRepo, vaccinationRepo)
 
 	api := server.Group("/api/v1")
 	{
@@ -40,8 +41,11 @@ func RegisterRoutes(server *gin.Engine, db *gorm.DB) {
 		// ── LINE miniapp ─────────────────────────────────────────────────────
 		api.POST("/line/register-vaccine", handler.LineRegisterVaccine(lineRegisterService))
 
-		// ── Vaccine / Vaccine_Lot ───────────────────────────────────────────
-		// TODO: wire up vaccine + lot management endpoints (create vaccine,
-		// create lot, adjust stock) once that admin-facing feature is scoped.
+		// ── Vaccine / Vaccine_Lot (admin) ────────────────────────────────────
+		api.POST("/vaccines", handler.CreateVaccine(vaccineRepo))
+		api.POST("/vaccines/:vaccine_id/lots", handler.CreateVaccineLot(vaccineRepo))
+
+		// ── Vaccination Record ───────────────────────────────────────────────
+		api.POST("/vaccination-records", handler.CreateVaccinationRecord(vaccinationService))
 	}
 }
